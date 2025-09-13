@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend
+        image: backend:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 5000
+        # optional readinessProbe:
+        # readinessProbe:
+        #   httpGet:
+        #     path: /  # adjust if your app exposes health route
+        #     port: 5000
+        #   initialDelaySeconds: 3
+        #   periodSeconds: 5
